@@ -1,0 +1,382 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-9">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h2 class="text-primary mb-4">
+                    Triangle Calculator
+                </h2>
+
+                {% if error %}
+                    <div class="alert alert-danger">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                {% if result %}
+                    <div class="alert alert-success">
+                        <h4>Calculation Result</h4>
+                        <strong>{{ result }}</strong>
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+
+                    <!-- Calculation Method -->
+                    <div class="mb-4">
+
+                        <label class="form-label fw-bold">
+                            Select Calculation Method
+                        </label>
+
+                        <select name="method"
+                                class="form-select"
+                                id="method"
+                                required>
+
+                            <option value="">
+                                Choose a method
+                            </option>
+
+                            <option value="pythagorean">
+                                Pythagorean Theorem
+                            </option>
+
+                            <option value="trig_side">
+                                Trigonometry - Missing Side
+                            </option>
+
+                            <option value="trig_angle">
+                                Trigonometry - Missing Angle
+                            </option>
+
+                            <option value="angle">
+                                Triangle Angle Sum
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Pythagorean Inputs -->
+                    <div id="pythagoreanFields"
+                         style="display:none;">
+
+                        <h5>Pythagorean Theorem</h5>
+
+                        <p class="text-muted">
+                            Enter exactly two known sides.
+                        </p>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Side A
+                            </label>
+
+                            <input type="number"
+                                   step="any"
+                                   min="0"
+                                   name="side_a"
+                                   class="form-control"
+                                   placeholder="Enter side A">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Side B
+                            </label>
+
+                            <input type="number"
+                                   step="any"
+                                   min="0"
+                                   name="side_b"
+                                   class="form-control"
+                                   placeholder="Enter side B">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Hypotenuse C
+                            </label>
+
+                            <input type="number"
+                                   step="any"
+                                   min="0"
+                                   name="side_c"
+                                   class="form-control"
+                                   placeholder="Enter hypotenuse">
+                        </div>
+
+                    </div>
+
+                    <!-- Trigonometry Side Inputs -->
+                    <div id="trigSideFields"
+                         style="display:none;">
+
+                        <h5>Find a Missing Side</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Known Side
+                            </label>
+
+                            <select name="known_side"
+                                    class="form-select">
+
+                                <option value="opposite">
+                                    Opposite
+                                </option>
+
+                                <option value="adjacent">
+                                    Adjacent
+                                </option>
+
+                                <option value="hypotenuse">
+                                    Hypotenuse
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Known Side Length
+                            </label>
+
+                            <input type="number"
+                                   step="any"
+                                   min="0"
+                                   name="side_value"
+                                   class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Known Angle (degrees)
+                            </label>
+
+                            <input type="number"
+                                   step="any"
+                                   min="0"
+                                   max="90"
+                                   name="angle"
+                                   class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Missing Side
+                            </label>
+
+                            <select name="missing_side"
+                                    class="form-select">
+
+                                <option value="opposite">
+                                    Opposite
+                                </option>
+
+                                <option value="adjacent">
+                                    Adjacent
+                                </option>
+
+                                <option value="hypotenuse">
+                                    Hypotenuse
+                                </option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Trigonometry Angle Inputs -->
+                    <div id="trigAngleFields"
+                         style="display:none;">
+
+                        <h5>Find a Missing Angle</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Numerator Side
+                            </label>
+
+                            <select name="angle_numerator"
+                                    class="form-select">
+
+                                <option value="opposite">
+                                    Opposite
+                                </option>
+
+                                <option value="adjacent">
+                                    Adjacent
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Numerator Length
+                            </label>
+
+                            <input type="number"
+                                   step="any"
+                                   min="0"
+                                   name="numerator_value"
+                                   class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Denominator Side
+                            </label>
+
+                            <select name="angle_denominator"
+                                    class="form-select">
+
+                                <option value="hypotenuse">
+                                    Hypotenuse
+                                </option>
+
+                                <option value="adjacent">
+                                    Adjacent
+                                </option>
+
+                                <option value="opposite">
+                                    Opposite
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Denominator Length
+                            </label>
+
+                            <input type="number"
+                                   step="any"
+                                   min="0"
+                                   name="denominator_value"
+                                   class="form-control">
+                        </div>
+
+                    </div>
+
+                    <!-- Triangle Angle Inputs -->
+                    <div id="angleFields"
+                         style="display:none;">
+
+                        <h5>Triangle Angle Sum</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Angle A (degrees)
+                            </label>
+
+                            <input type="number"
+                                   step="any"
+                                   min="0"
+                                   max="180"
+                                   name="angle_a"
+                                   class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Angle B (degrees)
+                            </label>
+
+                            <input type="number"
+                                   step="any"
+                                   min="0"
+                                   max="180"
+                                   name="angle_b"
+                                   class="form-control">
+                        </div>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100 mt-3">
+
+                        Calculate
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('index') }}"
+           class="btn btn-outline-secondary mt-3">
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Show and hide input sections -->
+<script>
+
+    const method = document.getElementById("method");
+
+    const sections = [
+        "pythagoreanFields",
+        "trigSideFields",
+        "trigAngleFields",
+        "angleFields"
+    ];
+
+    function updateFields() {
+
+        sections.forEach(function(id) {
+            document.getElementById(id).style.display = "none";
+        });
+
+        const selected = method.value;
+
+        if (selected === "pythagorean") {
+            document.getElementById(
+                "pythagoreanFields"
+            ).style.display = "block";
+        }
+
+        else if (selected === "trig_side") {
+            document.getElementById(
+                "trigSideFields"
+            ).style.display = "block";
+        }
+
+        else if (selected === "trig_angle") {
+            document.getElementById(
+                "trigAngleFields"
+            ).style.display = "block";
+        }
+
+        else if (selected === "angle") {
+            document.getElementById(
+                "angleFields"
+            ).style.display = "block";
+        }
+    }
+
+    method.addEventListener("change", updateFields);
+
+    updateFields();
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-body p-4">
+
+        <h2 class="text-primary">
+            About Triangle Calculator
+        </h2>
+
+        <p class="mt-3">
+            The Triangle Calculator is a beginner-friendly
+            web application built using Python and Flask.
+        </p>
+
+        <p>
+            It helps users solve missing side lengths
+            and angles of triangles using mathematical formulas.
+        </p>
+
+        <h4 class="mt-4">Calculation Methods</h4>
+
+        <ul>
+
+            <li>
+                <strong>Pythagorean Theorem:</strong>
+                Finds a missing side of a right triangle.
+            </li>
+
+            <li>
+                <strong>Trigonometry:</strong>
+                Uses sine, cosine, and tangent to calculate
+                missing sides and angles.
+            </li>
+
+            <li>
+                <strong>Triangle Angle Sum:</strong>
+                Calculates the third angle when two angles
+                are known.
+            </li>
+
+        </ul>
+
+        <h4 class="mt-4">Technologies Used</h4>
+
+        <ul>
+            <li>Python</li>
+            <li>Flask</li>
+            <li>HTML5</li>
+            <li>Bootstrap 5</li>
+            <li>Python Math Module</li>
+        </ul>
+
+        <a href="{{ url_for('calculator') }}"
+           class="btn btn-primary mt-3">
+
+            Try the Calculator
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

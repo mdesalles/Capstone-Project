@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+    <h1 class="text-primary mb-4">
+        Welcome to the Triangle Calculator
+    </h1>
+
+    <p class="lead">
+        Calculate missing sides and angles of a right triangle
+        using the Pythagorean Theorem and Trigonometry.
+    </p>
+
+    <div class="card shadow-sm mx-auto mt-5"
+         style="max-width: 700px;">
+
+        <div class="card-body p-5">
+
+            <h3>What Can This Calculator Do?</h3>
+
+            <ul class="list-group list-group-flush text-start mt-4">
+
+                <li class="list-group-item">
+                    Calculate a missing hypotenuse.
+                </li>
+
+                <li class="list-group-item">
+                    Calculate a missing triangle side.
+                </li>
+
+                <li class="list-group-item">
+                    Calculate a missing angle using trigonometry.
+                </li>
+
+                <li class="list-group-item">
+                    Calculate the third angle of a triangle.
+                </li>
+
+            </ul>
+
+            <a href="{{ url_for('calculator') }}"
+               class="btn btn-primary btn-lg mt-4">
+
+                Open Triangle Calculator
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="text-primary mb-3">December Library Events</h1>
+
+<p class="lead">
+    There's something for everyone at our community library!
+</p>
+
+<div class="row">
+
+    {% for event in events %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-body">
+
+                <h4 class="card-title text-primary">
+                    {{ event.name }}
+                </h4>
+
+                <p>{{ event.description }}</p>
+
+                <hr>
+
+                <p>
+                    <strong>Date:</strong> {{ event.date }}
+                </p>
+
+                <p>
+                    <strong>Time:</strong> {{ event.time }}
+                </p>
+
+                <p>
+                    <strong>Audience:</strong> {{ event.audience }}
+                </p>
+
+                <a href="/register" class="btn btn-primary">
+                    Register Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

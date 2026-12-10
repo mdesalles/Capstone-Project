@@ -1,0 +1,136 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="text-success mb-4">
+        Recipe Check Results
+    </h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h5>Recipe Checked</h5>
+
+            <pre class="bg-light p-3 rounded text-wrap">{{ recipe }}</pre>
+
+        </div>
+    </div>
+
+    <!-- Allergen Results -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h4 class="text-danger">
+                Common Allergens
+            </h4>
+
+            {% if allergen_results %}
+
+                <div class="alert alert-danger">
+                    Potential allergen ingredients were found!
+                </div>
+
+                <ul class="list-group">
+
+                    {% for allergen, ingredients in allergen_results.items() %}
+
+                    <li class="list-group-item">
+
+                        <strong>{{ allergen }}</strong>
+
+                        <span class="text-muted">
+                            - Found: {{ ingredients | join(", ") }}
+                        </span>
+
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <div class="alert alert-success">
+                    No matching common allergen keywords were found.
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- Dietary Results -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <h4 class="text-warning">
+                Dietary and Religious Restrictions
+            </h4>
+
+            {% if selected_restrictions %}
+
+                {% if dietary_results %}
+
+                    <div class="alert alert-warning">
+                        Potential dietary conflicts were found.
+                    </div>
+
+                    <ul class="list-group">
+
+                        {% for restriction, ingredients in dietary_results.items() %}
+
+                        <li class="list-group-item">
+
+                            <strong>{{ restriction }}</strong>
+
+                            <span class="text-muted">
+                                - Found: {{ ingredients | join(", ") }}
+                            </span>
+
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                {% else %}
+
+                    <div class="alert alert-success">
+                        No matching ingredients were found
+                        for your selected restrictions.
+                    </div>
+
+                {% endif %}
+
+            {% else %}
+
+                <p class="text-muted">
+                    No dietary or religious restrictions were selected.
+                </p>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <a href="{{ url_for('index') }}"
+       class="btn btn-success">
+        Check Another Recipe
+    </a>
+
+</div>
+
+<div class="alert alert-warning mt-4">
+    <strong>Important:</strong>
+    This application performs basic keyword matching.
+    It cannot guarantee that a recipe is allergen-free,
+    halal, kosher, vegetarian, or suitable for any medical
+    or religious requirement. Always verify ingredients,
+    food labels, preparation methods, and possible
+    cross-contamination.
+</div>
+
+{% endblock %}
